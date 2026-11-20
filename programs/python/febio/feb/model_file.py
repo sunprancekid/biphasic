@@ -561,7 +561,6 @@ class ModelFile(xmlFile):
         return True
 
 
-
 if __name__ == "__main__":
     pass
     ## ARGUMENTS

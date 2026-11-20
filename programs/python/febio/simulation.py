@@ -17,7 +17,6 @@ import pandas as pd
 import xml.etree.ElementTree as ET
 # local
 from febio.io.logfile import extract_febio_out, calculate_displacement, calculate_force, calculate_work, parse_element_data
-from febio.io.plotfile import XPLT
 from plot.figure import Figure
 from plot.plot import gen_bar_chart, gen_plot
 
@@ -304,6 +303,7 @@ class Simulation (object):
         XPLT
             structured object for XPLT files.
         """
+        from febio.io.plotfile import XPLT
         if self.has_xplt():
             return XPLT(self.file_xplt)
         else:
