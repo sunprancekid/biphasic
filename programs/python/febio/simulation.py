@@ -529,7 +529,12 @@ class Simulation (object):
         List[str]
             list of all properties stored within element data, if any.
         """
-        return list(self.elm_data.keys())
+        # parse data from file if it has not been already
+        if self.elm_data is None and self.has_element_data: self.parse_element_data()
+        # return properties stored in element data
+        if self.has_element_data(): return list(self.get_element_data().keys())
+        # or return empty list
+        else: return []
 
     def element_data_has_element(self, elm, prop = None):
         """ checks if element exists within elements that have element data.
