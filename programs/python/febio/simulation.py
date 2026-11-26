@@ -1394,7 +1394,7 @@ class Simulation (object):
         # set the time range
         if cycle is None:
             t_min = relax_time
-            t_max = telax_time + period * self.get_number_oscillation_cycles()
+            t_max = relax_time + period * self.get_number_oscillation_cycles()
         else:
             t_min = relax_time + period * (cycle - 1)
             t_max = relax_time + (period * cycle) * 1.01
