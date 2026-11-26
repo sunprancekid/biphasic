@@ -869,7 +869,7 @@ class Simulation (object):
         t = relax_time + period * (cycle - 1 + reduced_time)
         return self.get_property_values(prop = prop, elm = elm, time = t)
 
-    def show_steady_state_property_profile (self, prop = None, ax = None, init = True, ax_norm = None, n_sample = 4, cmap = default_prop_profile_colormap):
+    def show_steady_state_property_profile (self, prop = None, ax = None, init = True, ax_norm = None, n_sample = 4, cmap = default_prop_profile_colormap, show = True, save = False):
         """ display a particular property values against one spatial coordinate across oscillation period.
 
         Arguments:
@@ -886,10 +886,15 @@ class Simulation (object):
             number of points to sample along period frequency
         cmap : str
             string representing accepted matplotlib color map, used when generating figure
+        show : bool
+            determines if figure should be shown
+        save : bool
+            determines if figure and data should be saved (default is simulation directory)
 
         Returns:
         --------
-        None
+        Figure
+            object containing figure data and formating specifications
         """
 
         # check that the element data has been loaded
@@ -1013,8 +1018,9 @@ class Simulation (object):
         fig.set_subtitle_label("T = {0:.2f}".format(period))
         fig.set_axis_label('x', xaxis_label)
         fig.set_axis_label('y', yaxis_label)
-        fig.add_format("t / T = {:.2f}")
-        gen_plot(fig, show = True, save = False)
+        fig.add_format("$T^* = {:.2f}$")
+        gen_plot(fig, show = show, save = save)
+        return fig
 
     ## ANALYSIS - HYSTERESIS ##
 
