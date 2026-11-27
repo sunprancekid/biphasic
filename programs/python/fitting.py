@@ -283,17 +283,20 @@ def update_ell (jd = None, update = False, force = False, add = False, results =
         # update directory
         if update: update_fit(jd = jd, jn = "z{0}".format(i), force = force, overwrite = True)
 
+    # check the save directory if specified
+    if saveto is None or not os.path.exists(saveto):
+        saveto = "{0}results/".format(jd)
     if results:
         # lissajou curves
         for b in [True, False]: # both with and without norm
             for p in prop_list: # each poroelastic property
-                fig_poro_res(jd = vd, prop = p, ld = ld, norm = b, show = show, save = save, saveto = saveto)
+                fig_poro_res(jd = vd, prop = p, ld = ld, norm = b, show = show, save = save, saveto = saveto + "pe/")
             for i in range(j.get_sim_num()): # loop through each simulation
-                fig_lj(jd = vd, jn = ["pe" for j in range(len(vd))], n = [i for j in range(len(vd))], ld = ld, norm = b, show = False, save = save, saveto = saveto)
+                fig_lj(jd = vd, jn = ["pe" for j in range(len(vd))], n = [i for j in range(len(vd))], ld = ld, norm = b, show = False, save = save, saveto = saveto + "opt/")
         # optimization results
         for o in opt_list:
             for b in [True, False]:
-                fig_opt_res(jd = vd, opt = o, ld = ld, norm = b, show = show, save = save, saveto = saveto)
+                fig_opt_res(jd = vd, opt = o, ld = ld, norm = b, show = show, save = save, saveto = saveto + "lj/")
 
 def update_emod (jd = None, update = False, force_emod = False, force_gamma = False, force_tau = False, add = False, results = False, show = False, save = False, saveto = None):
     """ update fit where the elastic modulus is being varied.
@@ -345,21 +348,19 @@ def update_emod (jd = None, update = False, force_emod = False, force_gamma = Fa
 
     ## check arguments
     # check the save directory if specified
-    # if save is True:
-    #     if saveto is None or not os.path.exists(saveto):
-    #         saveto = "{0}results/".format(jd)
-
+    if saveto is None or not os.path.exists(saveto):
+        saveto = "{0}results/".format(jd)
     if results:
         # optimization results
         for o in opt_list:
             for b in [True, False]:
-                fig_opt_res(jd = vd, opt = o, ld = ld, norm = b, show = show, save = save, saveto = saveto)
+                fig_opt_res(jd = vd, opt = o, ld = ld, norm = b, show = show, save = save, saveto = saveto + "opt/")
         # lissajou curves
         for b in [True, False]: # both with and without norm
             for p in prop_list: # each poroelastic property
-                fig_poro_res(jd = vd, prop = p, ld = ld, norm = b, show = show, save = save, saveto = saveto)
+                fig_poro_res(jd = vd, prop = p, ld = ld, norm = b, show = show, save = save, saveto = saveto + "pe/")
             for i in range(j.get_sim_num()): # loop through each simulation
-                fig_lj(jd = vd, jn = ["pe" for j in range(len(vd))], n = [i for j in range(len(vd))], ld = ld, norm = b, show = False, save = save, saveto = saveto)
+                fig_lj(jd = vd, jn = ["pe" for j in range(len(vd))], n = [i for j in range(len(vd))], ld = ld, norm = b, show = False, save = save, saveto = saveto + "lj/")
 
 def update_perm (jd = None, update = False, force_emod = False, force_gamma = False, force_tau = False, add = False, results = False, show = False, save = False, saveto = None):
     """ update set of fitting experiments in which the permeability is varied.
@@ -412,17 +413,20 @@ def update_perm (jd = None, update = False, force_emod = False, force_gamma = Fa
         # update directory
         if update: update_fit(jd = jd, jn = "k{0}".format(i), force_emod = force_emod, force_gamma = force_gamma, force_tau = force_tau, overwrite = True)
 
+    # check the save directory if specified
+    if saveto is None or not os.path.exists(saveto):
+        saveto = "{0}results/".format(jd)
     if results:
         # optimization results
         for o in opt_list:
             for b in [True, False]:
-                fig_opt_res(jd = vd, opt = o, ld = ld, norm = b, show = show, save = save, saveto = saveto)
+                fig_opt_res(jd = vd, opt = o, ld = ld, norm = b, show = show, save = save, saveto = saveto + "opt/")
         # lissajou curves
         for b in [True, False]: # both with and without norm
             for p in prop_list: # each poroelastic property
-                fig_poro_res(jd = vd, prop = p, ld = ld, norm = b, show = show, save = save, saveto = saveto)
+                fig_poro_res(jd = vd, prop = p, ld = ld, norm = b, show = show, save = save, saveto = saveto + "pe/")
             for i in range(j.get_sim_num()): # loop through each simulation
-                fig_lj(jd = vd, jn = ["pe" for j in range(len(vd))], n = [i for j in range(len(vd))], ld = ld, norm = b, show = False, save = save, saveto = saveto)
+                fig_lj(jd = vd, jn = ["pe" for j in range(len(vd))], n = [i for j in range(len(vd))], ld = ld, norm = b, show = False, save = save, saveto = saveto + "lj/")
 
 def vary_fit_ell (jd = None, perm = default_perm, emod = default_emod, z = default_z, osc_amp = default_oscillation_amplitude, relax_time = default_relaxation_time, load_depth = default_loading_depth, min_freq = None, max_freq = None, norm = False):
     """
@@ -1392,7 +1396,7 @@ def fig_poro_res (jd, prop, ld = None, norm = False, show = False, save = False,
 
         # for each length scale
         s = Sweep(jd[i], "pe") # poroelastic sweep at length scale l
-        n_cy = s.get_simulation(10).get_number_oscillation_cycles() - 2 # get number of cycles
+        n_cy = s.get_simulation(1).get_number_oscillation_cycles() - 2 # get number of cycles
 
         # get property
         if prop == hys_key or prop == pow_key:
