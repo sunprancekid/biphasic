@@ -1426,6 +1426,9 @@ def fig_poro_res (jd, prop, ld = None, norm = False, show = False, save = False,
         if norm:
             fig.append_df(df = df_res, xcol = 'f_scale', ycol = 'A_scale', label = ld[i])
         else:
+            print(df_res)
+            print(n_cy)
+            print(ld)
             fig.append_df(df = df_res, xcol = 'f', ycol = (n_cy ), label = ld[i])
 
     # format figure, display
@@ -1473,6 +1476,8 @@ def fig_poro_res (jd, prop, ld = None, norm = False, show = False, save = False,
         fig.save_data()
         plt.savefig(fig.get_saveas(), dpi = fig.get_dpi(), bbox_inches='tight')
     if show: plt.show()
+
+    return fig
 
 # show optimization results
 def fig_opt_res (jd = None, opt = None, ld = None, norm = False, threshold = None, show = False, save = False, saveto = None):
@@ -1627,8 +1632,9 @@ def fig_opt_res (jd = None, opt = None, ld = None, norm = False, threshold = Non
         plt.savefig(fig.get_saveas(), dpi = fig.get_dpi(), bbox_inches='tight')
     if show:
         plt.show()
-    # close figure
+    # close figure, return
     plt.close()
+    return fig
 
 # figure for lissajou curve
 def fig_lj (jd = None, jn = None, n = None, ld = None, norm = False, show = False, save = False, saveto = None):
